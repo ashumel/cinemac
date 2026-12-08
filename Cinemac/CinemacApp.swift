@@ -11,13 +11,7 @@ struct CinemacApp: App {
         } label: {
             StatusIconLabel(status: model.status)
         }
-
-        Window("Event Log", id: EventLogWindow.windowID) {
-            EventLogWindow(log: model.eventLog)
-        }
-        .defaultSize(width: 960, height: 520)
-        .defaultLaunchBehavior(.suppressed)
-        .restorationBehavior(.disabled)
+        .menuBarExtraStyle(.window)
     }
 }
 
@@ -34,20 +28,26 @@ final class AppModel {
 
     let eventLog = DisplayEventLog()
     let status: DisplayStatusModel
+    let panel = DisplayPanelModel()
+    /// Right-click menu on the menu-bar icon. Kept for the app's lifetime.
+    @ObservationIgnored private var statusItemMenu: StatusItemMenu?
     private(set) var copyState: CopyState = .idle
     private var resetTask: Task<Void, Never>?
 
     init() {
         eventLog.start()
         status = DisplayStatusModel(eventLog: eventLog)
+        statusItemMenu = StatusItemMenu(model: self)
+        statusItemMenu?.install()
+        PanelKeeper.install()
     }
 
     var copyMenuTitle: String {
         switch copyState {
-        case .idle: "Copy Diagnostics"
-        case .collecting: "Collecting Diagnostics…"
-        case .copied: "Copied ✓"
-        case .failed(let reason): "Copy Failed: \(reason)"
+        case .idle: String(localized: "Copy Diagnostics")
+        case .collecting: String(localized: "Collecting Diagnostics…")
+        case .copied: String(localized: "Copied ✓")
+        case .failed(let reason): String(localized: "Copy Failed: \(reason)")
         }
     }
 
@@ -73,31 +73,14 @@ final class AppModel {
     }
 }
 
+/// The left-click panel: Control Center's Display module. Cinemac's own actions live in the
+/// right-click menu (`StatusItemMenu`).
 private struct MenuContent: View {
     let model: AppModel
-    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Button(model.copyMenuTitle) {
-            Task { await model.copyDiagnostics() }
+        DisplayPanel(model: model.panel) {
+            EmptyView()
         }
-        .disabled(model.copyState == .collecting)
-
-        Button("Show Event Log") {
-            openWindow(id: EventLogWindow.windowID)
-            NSApp.activate()
-        }
-
-        #if DEBUG
-        Divider()
-        DebugMenu(status: model.status)
-        #endif
-
-        Divider()
-
-        Button("Quit Cinemac") {
-            NSApp.terminate(nil)
-        }
-        .keyboardShortcut("q")
     }
 }

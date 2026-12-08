@@ -2,8 +2,6 @@ import AppKit
 import SwiftUI
 
 struct EventLogWindow: View {
-    static let windowID = "event-log"
-
     let log: DisplayEventLog
 
     var body: some View {
