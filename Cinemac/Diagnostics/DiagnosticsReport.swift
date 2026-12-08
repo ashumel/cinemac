@@ -6,6 +6,8 @@ nonisolated struct DiagnosticsReport: Codable, Sendable {
     var generatedAt: String
     var app: AppInfo
     var system: SystemInfo
+    /// Detected form factor, display topology and the menu-bar symbol it maps to.
+    var statusIcon: StatusIconReport
     var displays: Reading<[DisplayReport]>
     var ioRegistry: IORegistrySummary
     var ddc: [DDCDisplayResult]
@@ -58,7 +60,7 @@ enum DiagnosticsBuilder {
     static let ddcTimeout: Duration = .seconds(20)
     static let recentEventCount = 200
 
-    static func build(eventLog: DisplayEventLog) async -> DiagnosticsReport {
+    static func build(eventLog: DisplayEventLog, status: StatusIconReport) async -> DiagnosticsReport {
         let registry = IORegistryReader.snapshot()
         let windowServer = OverrideReader.loadWindowServerPlist()
 
@@ -145,6 +147,7 @@ enum DiagnosticsBuilder {
             generatedAt: Date().ISO8601Format(.iso8601.time(includingFractionalSeconds: true).year().month().day()),
             app: appInfo(),
             system: systemInfo(),
+            statusIcon: status,
             displays: displays,
             ioRegistry: IORegistrySummary(
                 classesRead: [IORegistryReader.framebufferClass, IORegistryReader.portClass, IORegistryReader.avServiceClass],

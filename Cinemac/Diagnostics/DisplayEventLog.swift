@@ -29,6 +29,26 @@ final class DisplayEventLog {
     @ObservationIgnored private var started = false
     @ObservationIgnored private var observers: [(NotificationCenter, NSObjectProtocol)] = []
     @ObservationIgnored private let startUptime = ProcessInfo.processInfo.systemUptime
+    @ObservationIgnored private var reconfigurationHandlers: [(CGDirectDisplayID, CGDisplayChangeSummaryFlags) -> Void] = []
+
+    /// Called on the main actor for every display reconfiguration callback, after it is recorded.
+    /// Lets other models reuse this log's single `CGDisplayRegisterReconfigurationCallback`.
+    func onReconfiguration(_ handler: @escaping (CGDirectDisplayID, CGDisplayChangeSummaryFlags) -> Void) {
+        reconfigurationHandlers.append(handler)
+    }
+
+    fileprivate func handleReconfiguration(display: CGDirectDisplayID, rawFlags: UInt32, at time: Timestamp) {
+        record(source: "cg", name: "reconfiguration", displayID: display, rawFlags: rawFlags, at: time)
+        let flags = CGDisplayChangeSummaryFlags(rawValue: rawFlags)
+        for handler in reconfigurationHandlers {
+            handler(display, flags)
+        }
+    }
+
+    /// Records an app-level message, e.g. `MacKind = macBook (product-name)`.
+    func note(_ message: String) {
+        record(source: "app", name: message, at: Self.now())
+    }
 
     func start() {
         guard !started else { return }
@@ -164,11 +184,11 @@ private nonisolated func displayReconfigurationCallback(
     let raw = flags.rawValue
     if Thread.isMainThread {
         MainActor.assumeIsolated {
-            log.record(source: "cg", name: "reconfiguration", displayID: display, rawFlags: raw, at: time)
+            log.handleReconfiguration(display: display, rawFlags: raw, at: time)
         }
     } else {
         DispatchQueue.main.async {
-            log.record(source: "cg", name: "reconfiguration", displayID: display, rawFlags: raw, at: time)
+            log.handleReconfiguration(display: display, rawFlags: raw, at: time)
         }
     }
 }

@@ -6,8 +6,10 @@ struct CinemacApp: App {
     @State private var model = AppModel()
 
     var body: some Scene {
-        MenuBarExtra("Cinemac", systemImage: "display") {
+        MenuBarExtra {
             MenuContent(model: model)
+        } label: {
+            StatusIconLabel(status: model.status)
         }
 
         Window("Event Log", id: EventLogWindow.windowID) {
@@ -31,11 +33,13 @@ final class AppModel {
     }
 
     let eventLog = DisplayEventLog()
+    let status: DisplayStatusModel
     private(set) var copyState: CopyState = .idle
     private var resetTask: Task<Void, Never>?
 
     init() {
         eventLog.start()
+        status = DisplayStatusModel(eventLog: eventLog)
     }
 
     var copyMenuTitle: String {
@@ -52,7 +56,7 @@ final class AppModel {
         resetTask?.cancel()
         copyState = .collecting
         do {
-            let report = await DiagnosticsBuilder.build(eventLog: eventLog)
+            let report = await DiagnosticsBuilder.build(eventLog: eventLog, status: status.report)
             let json = try DiagnosticsBuilder.encode(report)
             let pasteboard = NSPasteboard.general
             pasteboard.clearContents()
@@ -83,6 +87,11 @@ private struct MenuContent: View {
             openWindow(id: EventLogWindow.windowID)
             NSApp.activate()
         }
+
+        #if DEBUG
+        Divider()
+        DebugMenu(status: model.status)
+        #endif
 
         Divider()
 
