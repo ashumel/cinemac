@@ -25,11 +25,7 @@ final class DisplayStatusModel {
     /// The last topology read from CoreGraphics, regardless of simulation.
     @ObservationIgnored private var realTopology: DisplayTopology
     @ObservationIgnored private let eventLog: DisplayEventLog
-    /// Displays that sent `beginConfiguration` and have not yet sent their post-change callback.
-    /// Only meaningful within one burst; never used to identify a display across reconnects.
-    @ObservationIgnored private var displaysInConfiguration: Set<CGDirectDisplayID> = []
-    @ObservationIgnored private var debounceTask: Task<Void, Never>?
-    @ObservationIgnored private var configurationTimeoutTask: Task<Void, Never>?
+    @ObservationIgnored private var debouncer: ReconfigurationDebouncer!
     @ObservationIgnored private var lastIconChange: ContinuousClock.Instant?
     @ObservationIgnored private var observers: [(NotificationCenter, NSObjectProtocol)] = []
 
@@ -47,8 +43,15 @@ final class DisplayStatusModel {
         accessibilityDescription = StatusIcon.accessibilityDescription(kind: detection.kind, topology: topology)
         eventLog.note("icon: \(symbolName) (ext \(topology.externalCount), built-in \(topology.builtInActive ? "on" : "off"))")
 
+        debouncer = ReconfigurationDebouncer(
+            debounce: Self.debounce, maxWait: Self.maxConfigurationWait,
+            onTimeout: { [weak eventLog] displays in
+                eventLog?.note("status: gave up waiting for end of configuration of displays \(displays.sorted())")
+            },
+            action: { [weak self] in self?.recompute() }
+        )
         eventLog.onReconfiguration { [weak self] display, flags in
-            self?.handleReconfiguration(display: display, flags: flags)
+            self?.debouncer.handle(display: display, flags: flags)
         }
         // Safety nets, in case a change arrives without a CG callback we can pair up.
         observe(NotificationCenter.default, NSApplication.didChangeScreenParametersNotification)
@@ -58,52 +61,10 @@ final class DisplayStatusModel {
     private func observe(_ center: NotificationCenter, _ name: Notification.Name) {
         let token = center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
-                self?.scheduleRecompute()
+                self?.debouncer.schedule()
             }
         }
         observers.append((center, token))
-    }
-
-    // MARK: - Event handling
-
-    private func handleReconfiguration(display: CGDirectDisplayID, flags: CGDisplayChangeSummaryFlags) {
-        if flags.contains(.beginConfigurationFlag) {
-            // A configuration started: CG state is half-updated until it ends, so drop any
-            // pending recompute and wait for the end callbacks.
-            displaysInConfiguration.insert(display)
-            debounceTask?.cancel()
-            startConfigurationTimeout()
-            return
-        }
-        displaysInConfiguration.remove(display)
-        scheduleRecompute()
-    }
-
-    /// Restarts the short debounce, unless a configuration is still in progress: then its
-    /// last end callback will schedule the recompute.
-    private func scheduleRecompute() {
-        guard displaysInConfiguration.isEmpty else { return }
-        configurationTimeoutTask?.cancel()
-        configurationTimeoutTask = nil
-        debounceTask?.cancel()
-        debounceTask = Task { [weak self] in
-            try? await Task.sleep(for: Self.debounce)
-            guard !Task.isCancelled else { return }
-            self?.recompute()
-        }
-    }
-
-    /// Safety valve for a `beginConfiguration` whose end callback never arrives.
-    private func startConfigurationTimeout() {
-        guard configurationTimeoutTask == nil else { return }
-        configurationTimeoutTask = Task { [weak self] in
-            try? await Task.sleep(for: Self.maxConfigurationWait)
-            guard !Task.isCancelled, let self else { return }
-            self.eventLog.note("status: gave up waiting for end of configuration of displays \(self.displaysInConfiguration.sorted())")
-            self.displaysInConfiguration.removeAll()
-            self.configurationTimeoutTask = nil
-            self.recompute()
-        }
     }
 
     private func recompute() {

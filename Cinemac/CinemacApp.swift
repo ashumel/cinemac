@@ -12,6 +12,10 @@ struct CinemacApp: App {
             StatusIconLabel(status: model.status)
         }
         .menuBarExtraStyle(.window)
+
+        Settings {
+            SettingsView(model: model)
+        }
     }
 }
 
@@ -29,6 +33,8 @@ final class AppModel {
     let eventLog = DisplayEventLog()
     let status: DisplayStatusModel
     let panel = DisplayPanelModel()
+    let colorMode: ColorModeService
+    let launchAtLogin = LaunchAtLogin()
     /// Right-click menu on the menu-bar icon. Kept for the app's lifetime.
     @ObservationIgnored private var statusItemMenu: StatusItemMenu?
     private(set) var copyState: CopyState = .idle
@@ -37,6 +43,8 @@ final class AppModel {
     init() {
         eventLog.start()
         status = DisplayStatusModel(eventLog: eventLog)
+        colorMode = ColorModeService(eventLog: eventLog)
+        colorMode.start()
         statusItemMenu = StatusItemMenu(model: self)
         statusItemMenu?.install()
         PanelKeeper.install()
@@ -80,7 +88,7 @@ private struct MenuContent: View {
 
     var body: some View {
         DisplayPanel(model: model.panel) {
-            EmptyView()
+            ColorModePanelSection(service: model.colorMode)
         }
     }
 }

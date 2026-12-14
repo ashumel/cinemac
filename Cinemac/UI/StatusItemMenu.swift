@@ -70,12 +70,17 @@ private struct AppActionsMenu: View {
             EventLogWindowPresenter.show(log: model.eventLog)
         }
 
-        #if DEBUG
         Divider()
+
+        #if DEBUG
         DebugMenu(status: model.status)
+        Divider()
         #endif
 
-        Divider()
+        Button(String(localized: "Settings…")) {
+            SettingsWindow.show()
+        }
+        .keyboardShortcut(",")
 
         Button(String(localized: "Quit Cinemac")) {
             NSApp.terminate(nil)

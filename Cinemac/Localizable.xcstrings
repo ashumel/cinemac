@@ -1,259 +1,1389 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "": {},
-    "%@\next %lld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$@\next %2$lld"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "%@\next %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@\next %2$lld"
           }
         }
       }
     },
-    "%lld events (last %lld kept)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$lld events (last %2$lld kept)"
+    "%@ (Default)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (по умолчанию)"
           }
         }
       }
     },
-    "Brightness": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Яркость"
+    "%@ (HiDPI)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (HiDPI)"
           }
         }
       }
     },
-    "Clear": {},
-    "Collecting Diagnostics…": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сбор диагностики…"
+    "%@ (low resolution)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (низкое разрешение)"
           }
         }
       }
     },
-    "Copied ✓": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопировано ✓"
+    "%@ comes back in %lld s." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ вернётся через %2$lld с."
           }
         }
       }
     },
-    "Copy": {},
-    "Copy Diagnostics": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопировать диагностику"
+    "%@ isn't in the color mode you chose" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ работает не в выбранном цветовом режиме"
           }
         }
       }
     },
-    "Copy Failed: %@": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ошибка копирования: %@"
+    "%@ With automatic brightness off, the display can use more energy, and its brightness and battery performance can decline over time." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Если автоматическая настройка яркости выключена, дисплей может потреблять больше энергии, а его яркость и работа аккумулятора со временем могут ухудшиться."
           }
         }
       }
     },
-    "Dark Mode": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Темный режим"
+    "%@, %lld Hz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$lld Hz"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$lld Гц"
           }
         }
       }
     },
-    "Display": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Дисплей"
+    "%lld events (last %lld kept)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld events (last %2$lld kept)"
           }
         }
       }
     },
-    "Display Settings…": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Настройки дисплеев…"
+    "%lld Hz" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Гц"
           }
         }
       }
     },
-    "Event Log": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Журнал событий"
+    "%lld″ diagonal: monitor-sized" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Диагональ %lld″: размер монитора"
           }
         }
       }
     },
-    "Night Shift": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Night Shift"
+    "90°" : {
+      "shouldTranslate" : false
+    },
+    "180°" : {
+      "shouldTranslate" : false
+    },
+    "270°" : {
+      "shouldTranslate" : false
+    },
+    "About" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Об этой программе"
           }
         }
       }
     },
-    "Off": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "выкл."
+    "Add Sizes…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить размеры…"
           }
         }
       }
     },
-    "Off Until Later": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выключено до определенного времени"
+    "Added Sizes" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавленные размеры"
           }
         }
       }
     },
-    "Off Until Later Today": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выключено до определенного времени сегодня"
+    "Adds %@. Needs an administrator password; the display reconnects once." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавляет %@. Нужен пароль администратора; монитор один раз переподключится."
           }
         }
       }
     },
-    "Off Until Sunset": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "выкл. до заката"
+    "Advanced…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дополнительно…"
           }
         }
       }
     },
-    "Off Until Tomorrow": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выключено до завтра"
+    "An EDID with the TV flags cleared, for a hardware EDID emulator. Vendor, product and serial are unchanged." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EDID со снятыми ТВ-флагами для аппаратного эмулятора EDID. Производитель, модель и серийный номер не изменены."
           }
         }
       }
     },
-    "On": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "вкл."
+    "Arrange…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расстановка…"
           }
         }
       }
     },
-    "On Until Later Today": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Включено до определенного времени сегодня"
+    "Automatic" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматически"
           }
         }
       }
     },
-    "On Until Sunrise": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "вкл. до рассвета"
+    "Automatic shows your Mac and the displays connected to it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В режиме «Автоматически» значок показывает ваш Mac и подключенные к нему дисплеи."
           }
         }
       }
     },
-    "On Until Tomorrow": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Включено до завтра"
+    "Automatically adapt the display to ambient lighting so colors look the same everywhere." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматически подстраивать дисплей под окружающее освещение, чтобы цвета выглядели естественно в любых условиях."
           }
         }
       }
     },
-    "Quit Cinemac": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Завершить Cinemac"
+    "Automatically adjust brightness" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматически настраивать яркость"
           }
         }
       }
     },
-    "Show Event Log": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Показать журнал событий"
+    "BetterDisplay is also managing this display. Changes may conflict." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BetterDisplay тоже управляет этим дисплеем. Изменения могут конфликтовать."
           }
         }
       }
     },
-    "True Tone": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "True Tone"
+    "Brightness" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Яркость"
           }
         }
       }
     },
-    "Unavailable": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Недоступно"
+    "Built-in" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встроенный"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить"
+          }
+        }
+      }
+    },
+    "Changing it makes the screen go dark once. You have 15 s to keep the new mode." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При смене экран погаснет один раз. На подтверждение нового режима — 15 с."
+          }
+        }
+      }
+    },
+    "Cinemac is free software under the GNU GPL v3. It comes with ABSOLUTELY NO WARRANTY." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinemac — свободная программа, распространяемая на условиях GNU GPL v3. Она поставляется БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ."
+          }
+        }
+      }
+    },
+    "Cinemac needs your approval in Login Items to open at login." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы Cinemac открывался при входе в систему, разрешите его в разделе «Объекты входа»."
+          }
+        }
+      }
+    },
+    "Clear" : {
+
+    },
+    "Collecting Diagnostics…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбор диагностики…"
+          }
+        }
+      }
+    },
+    "Color Mode" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цветовой режим"
+          }
+        }
+      }
+    },
+    "Color mode" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цветовой режим"
+          }
+        }
+      }
+    },
+    "Color profile" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цветовой профиль"
+          }
+        }
+      }
+    },
+    "Copied ✓" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировано ✓"
+          }
+        }
+      }
+    },
+    "Copies a report about your Mac and displays to the clipboard. Attach it to bug reports." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копирует отчет о вашем Mac и дисплеях в буфер обмена. Приложите его к сообщению об ошибке."
+          }
+        }
+      }
+    },
+    "Copy" : {
+
+    },
+    "Copy Diagnostics" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать диагностику"
+          }
+        }
+      }
+    },
+    "Copy Failed: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ошибка копирования: %@"
+          }
+        }
+      }
+    },
+    "Copyright © 2026 Andrew Shumel" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2026 Andrew Shumel"
+          }
+        }
+      }
+    },
+    "Couldn't Change HiDPI" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось изменить HiDPI"
+          }
+        }
+      }
+    },
+    "Couldn't make a fixed EDID: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось создать исправленный EDID: %@"
+          }
+        }
+      }
+    },
+    "Dark Mode" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Темный режим"
+          }
+        }
+      }
+    },
+    "Default" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По умолчанию"
+          }
+        }
+      }
+    },
+    "Diagnostics" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Диагностика"
+          }
+        }
+      }
+    },
+    "Display" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дисплей"
+          }
+        }
+      }
+    },
+    "Display Settings Unavailable" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки дисплея недоступны"
+          }
+        }
+      }
+    },
+    "Display Settings…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки дисплеев…"
+          }
+        }
+      }
+    },
+    "Displays" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дисплеи"
+          }
+        }
+      }
+    },
+    "Displays settings" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки дисплеев"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
+          }
+        }
+      }
+    },
+    "EDID for an emulator" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EDID для эмулятора"
+          }
+        }
+      }
+    },
+    "Event Log" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Журнал событий"
+          }
+        }
+      }
+    },
+    "Export Fixed EDID…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспортировать исправленный EDID…"
+          }
+        }
+      }
+    },
+    "Extended display" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расширенный дисплей"
+          }
+        }
+      }
+    },
+    "Fix" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исправить"
+          }
+        }
+      }
+    },
+    "Forget Choice" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Забыть выбор"
+          }
+        }
+      }
+    },
+    "Full" : {
+      "shouldTranslate" : false
+    },
+    "General" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Основные"
+          }
+        }
+      }
+    },
+    "GitHub" : {
+      "shouldTranslate" : false
+    },
+    "GNU GPL v3" : {
+      "shouldTranslate" : false
+    },
+    "HDMI block without deep color, typical of TV-style firmware" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HDMI-блок без deep color, как в прошивках телевизоров"
+          }
+        }
+      }
+    },
+    "Higher brightness" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увеличить яркость"
+          }
+        }
+      }
+    },
+    "It runs %@ instead of %@. Cinemac doesn't switch it back on its own, to avoid another blink." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас %1$@ вместо %2$@. Cinemac не переключает его обратно сам, чтобы экран не мигнул ещё раз."
+          }
+        }
+      }
+    },
+    "It sends %@, which can make text soft and colors washed out. Fix switches it to %@: the screen goes dark once, for a second or two. macOS remembers the choice, so it doesn't blink again on connect, wake or unlock." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сигнал идёт в %1$@: текст может быть мыльным, а цвета блёклыми. «Исправить» переключит на %2$@: экран погаснет один раз на секунду-две. macOS запомнит выбор и не будет мигать снова при подключении, пробуждении или разблокировке."
+          }
+        }
+      }
+    },
+    "Its EDID announces YCbCr 4:4:4 / 4:2:2" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EDID заявляет YCbCr 4:4:4 / 4:2:2"
+          }
+        }
+      }
+    },
+    "Its EDID asks for underscan, which only TVs do" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EDID просит underscan, так делают только телевизоры"
+          }
+        }
+      }
+    },
+    "Its EDID lists %lld TV video formats" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ТВ-форматов видео в EDID: %lld"
+          }
+        }
+      }
+    },
+    "Keep" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить"
+          }
+        }
+      }
+    },
+    "Keep %@ on %@?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оставить %1$@ на %2$@?"
+          }
+        }
+      }
+    },
+    "Keep this display rotation?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить этот поворот дисплея?"
+          }
+        }
+      }
+    },
+    "Keep this resolution?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить это разрешение?"
+          }
+        }
+      }
+    },
+    "Larger Text" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Более крупный текст"
+          }
+        }
+      }
+    },
+    "Launch at login" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открывать при входе в систему"
+          }
+        }
+      }
+    },
+    "License" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лицензия"
+          }
+        }
+      }
+    },
+    "Limited" : {
+      "shouldTranslate" : false
+    },
+    "Looks like %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выглядит как %@"
+          }
+        }
+      }
+    },
+    "Lower brightness" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уменьшить яркость"
+          }
+        }
+      }
+    },
+    "macOS didn't accept this color mode (error %d)." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS не приняла этот цветовой режим (ошибка %d)."
+          }
+        }
+      }
+    },
+    "macOS didn't provide this display's settings." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS не предоставила настройки этого дисплея."
+          }
+        }
+      }
+    },
+    "macOS treats %@ as a TV" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS считает %@ телевизором"
+          }
+        }
+      }
+    },
+    "Main display" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Основной дисплей"
+          }
+        }
+      }
+    },
+    "Menu bar icon" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значок в строке меню"
+          }
+        }
+      }
+    },
+    "Mirror for %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видеоповтор для «%@»"
+          }
+        }
+      }
+    },
+    "More Sizes" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Больше размеров"
+          }
+        }
+      }
+    },
+    "More Space" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Больше места"
+          }
+        }
+      }
+    },
+    "Night Shift" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Night Shift"
+          }
+        }
+      }
+    },
+    "Night Shift…" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Night Shift…"
+          }
+        }
+      }
+    },
+    "Not Now" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не сейчас"
+          }
+        }
+      }
+    },
+    "Not readable right now" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас не читается"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "выкл."
+          }
+        }
+      }
+    },
+    "Off Until Later" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключено до определенного времени"
+          }
+        }
+      }
+    },
+    "Off Until Later Today" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключено до определенного времени сегодня"
+          }
+        }
+      }
+    },
+    "Off Until Sunset" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "выкл. до заката"
+          }
+        }
+      }
+    },
+    "Off Until Tomorrow" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключено до завтра"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "On" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "вкл."
+          }
+        }
+      }
+    },
+    "On Until Later Today" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включено до определенного времени сегодня"
+          }
+        }
+      }
+    },
+    "On Until Sunrise" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "вкл. до рассвета"
+          }
+        }
+      }
+    },
+    "On Until Tomorrow" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включено до завтра"
+          }
+        }
+      }
+    },
+    "Open Login Items Settings…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть настройки объектов входа…"
+          }
+        }
+      }
+    },
+    "Preset" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Набор настроек"
+          }
+        }
+      }
+    },
+    "Quit Cinemac" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершить Cinemac"
+          }
+        }
+      }
+    },
+    "Refresh rate" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Частота обновления"
+          }
+        }
+      }
+    },
+    "Removes the sizes Cinemac added and puts back the display's override file as it was." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удаляет размеры, добавленные Cinemac, и возвращает файл настроек дисплея в исходное состояние."
+          }
+        }
+      }
+    },
+    "Renders at twice the resolution and scales down, like a Retina display. Uses slightly more graphics power." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изображение готовится в двойном разрешении и уменьшается, как на дисплее Retina. Нагрузка на видеокарту немного выше."
+          }
+        }
+      }
+    },
+    "Resolution" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешение"
+          }
+        }
+      }
+    },
+    "Restore" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановить"
+          }
+        }
+      }
+    },
+    "Restore Original Display Settings…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановить исходные настройки дисплея…"
+          }
+        }
+      }
+    },
+    "Restore the original settings of “%@”?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановить исходные настройки «%@»?"
+          }
+        }
+      }
+    },
+    "Revert" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть"
+          }
+        }
+      }
+    },
+    "Reverting in %lld s" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возврат через %lld с"
+          }
+        }
+      }
+    },
+    "Rotation" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поворот"
+          }
+        }
+      }
+    },
+    "Scaled resolution may affect performance." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Масштабированное разрешение может влиять на производительность."
+          }
+        }
+      }
+    },
+    "Scaled resolutions may affect performance." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Масштабированное разрешение может влиять на производительность."
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки…"
+          }
+        }
+      }
+    },
+    "Sharp Text (HiDPI)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чёткий текст (HiDPI)"
+          }
+        }
+      }
+    },
+    "Show All Resolutions" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать все разрешения"
+          }
+        }
+      }
+    },
+    "Show Event Log" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать журнал событий"
+          }
+        }
+      }
+    },
+    "Show resolutions as list" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать разрешения списком"
+          }
+        }
+      }
+    },
+    "Signal" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сигнал"
+          }
+        }
+      }
+    },
+    "Source code" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исходный код"
+          }
+        }
+      }
+    },
+    "Standard" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стандартный"
+          }
+        }
+      }
+    },
+    "Switch Back" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть"
+          }
+        }
+      }
+    },
+    "The display couldn't be reconnected (%@). Unplug it and plug it back in to apply the change." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось переподключить дисплей (%@). Чтобы применить изменение, отключите его и подключите снова."
+          }
+        }
+      }
+    },
+    "The display reconnects once. You'll be asked for an administrator password." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Монитор один раз переподключится. Потребуется пароль администратора."
+          }
+        }
+      }
+    },
+    "The link now carries %@. %@ comes back in %lld s." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас по кабелю идёт %1$@. %2$@ вернётся через %3$lld с."
+          }
+        }
+      }
+    },
+    "The original settings couldn't be restored: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось восстановить исходные настройки: %@"
+          }
+        }
+      }
+    },
+    "The override file couldn't be written: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось записать файл настроек дисплея: %@"
+          }
+        }
+      }
+    },
+    "The previous rotation comes back in %lld s." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прежний поворот вернется через %lld с."
+          }
+        }
+      }
+    },
+    "The signal is YCbCr" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сигнал в YCbCr"
+          }
+        }
+      }
+    },
+    "The signal uses limited range" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сигнал в ограниченном диапазоне (Limited)"
+          }
+        }
+      }
+    },
+    "To rearrange displays, drag them to the desired position." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы изменить расстановку дисплеев, перетяните их в нужное место."
+          }
+        }
+      }
+    },
+    "True Tone" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "True Tone"
+          }
+        }
+      }
+    },
+    "Turn your monitor into a Cinema." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Превратите свой монитор в Cinema."
+          }
+        }
+      }
+    },
+    "TV flags cleared; vendor, product and serial unchanged. Cinemac doesn't load it into macOS." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ТВ-флаги сняты; производитель, модель и серийный номер не изменены. Cinemac не загружает его в macOS."
+          }
+        }
+      }
+    },
+    "Unavailable" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недоступно"
+          }
+        }
+      }
+    },
+    "Use as" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовать как"
+          }
+        }
+      }
+    },
+    "Version %@ (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Version %1$@ (%2$@)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версия %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "Why Cinemac thinks it's a monitor" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Почему Cinemac считает его монитором"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

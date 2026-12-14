@@ -11,6 +11,10 @@
       "ru",
     ],
   },
+  "packages": [
+    { "kind": "local", "path": "Tests/CinemacLogic" },
+    { "kind": "local", "path": "Tools/cinemac-probe" },
+  ],
   "files": [
     { "path": ".gitignore", "target-membership": [ "Cinemac/resources" ] },
     { "kind": "folder", "path": "Cinemac", "target-membership": [ "Cinemac" ] },

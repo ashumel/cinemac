@@ -29,18 +29,27 @@ final class DisplayEventLog {
     @ObservationIgnored private var started = false
     @ObservationIgnored private var observers: [(NotificationCenter, NSObjectProtocol)] = []
     @ObservationIgnored private let startUptime = ProcessInfo.processInfo.systemUptime
-    @ObservationIgnored private var reconfigurationHandlers: [(CGDirectDisplayID, CGDisplayChangeSummaryFlags) -> Void] = []
+    @ObservationIgnored private var reconfigurationHandlers: [Int: (CGDirectDisplayID, CGDisplayChangeSummaryFlags) -> Void] = [:]
+    @ObservationIgnored private var nextHandlerID = 0
 
     /// Called on the main actor for every display reconfiguration callback, after it is recorded.
     /// Lets other models reuse this log's single `CGDisplayRegisterReconfigurationCallback`.
-    func onReconfiguration(_ handler: @escaping (CGDirectDisplayID, CGDisplayChangeSummaryFlags) -> Void) {
-        reconfigurationHandlers.append(handler)
+    /// Returns a token for `removeReconfigurationHandler(_:)`.
+    @discardableResult
+    func onReconfiguration(_ handler: @escaping (CGDirectDisplayID, CGDisplayChangeSummaryFlags) -> Void) -> Int {
+        nextHandlerID += 1
+        reconfigurationHandlers[nextHandlerID] = handler
+        return nextHandlerID
+    }
+
+    func removeReconfigurationHandler(_ token: Int) {
+        reconfigurationHandlers.removeValue(forKey: token)
     }
 
     fileprivate func handleReconfiguration(display: CGDirectDisplayID, rawFlags: UInt32, at time: Timestamp) {
         record(source: "cg", name: "reconfiguration", displayID: display, rawFlags: rawFlags, at: time)
         let flags = CGDisplayChangeSummaryFlags(rawValue: rawFlags)
-        for handler in reconfigurationHandlers {
+        for (_, handler) in reconfigurationHandlers.sorted(by: { $0.key < $1.key }) {
             handler(display, flags)
         }
     }

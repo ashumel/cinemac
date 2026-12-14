@@ -39,14 +39,18 @@ enum SystemDisplayControls {
     private typealias RegisterBrightness = @convention(c) (CGDirectDisplayID, UnsafeRawPointer?, CFNotificationCallback) -> Int32
     private static let registerBrightnessFn = symbol(displayServices, "DisplayServicesRegisterForBrightnessChangeNotifications", as: RegisterBrightness.self)
 
-    private static var brightnessHandlers: [CGDirectDisplayID: (Float) -> Void] = [:]
+    /// Handlers per display, keyed by owner (the panel, the Settings window), so each owner
+    /// replaces only its own handler.
+    private static var brightnessHandlers: [CGDirectDisplayID: [String: (Float) -> Void]] = [:]
 
     /// Calls `handler` on the main thread whenever this display's brightness changes, from any
     /// source (brightness keys, Control Center, other apps, us), as soon as DisplayServices
-    /// announces it. Replaces any earlier handler for the display. Lasts for the app's lifetime.
-    static func observeBrightness(of display: CGDirectDisplayID, _ handler: @escaping (Float) -> Void) {
+    /// announces it. Replaces `owner`'s earlier handler for the display; lasts until
+    /// `stopObservingBrightness(owner:)`.
+    static func observeBrightness(of display: CGDirectDisplayID, owner: String = "panel",
+                                  _ handler: @escaping (Float) -> Void) {
         let firstTime = brightnessHandlers[display] == nil
-        brightnessHandlers[display] = handler
+        brightnessHandlers[display, default: [:]][owner] = handler
         guard firstTime, let registerBrightnessFn else { return }
         // The C callback can't capture: the display ID travels as the observer pointer.
         _ = registerBrightnessFn(display, UnsafeRawPointer(bitPattern: UInt(display))) { _, observer, _, _, userInfo in
@@ -55,10 +59,42 @@ enum SystemDisplayControls {
                   let value = (info["value"] as? NSNumber)?.floatValue else { return }
             let id = CGDirectDisplayID(truncatingIfNeeded: UInt(bitPattern: observer))
             let deliver: @Sendable () -> Void = {
-                MainActor.assumeIsolated { SystemDisplayControls.brightnessHandlers[id]?(value) }
+                MainActor.assumeIsolated {
+                    let handlers = SystemDisplayControls.brightnessHandlers[id] ?? [:]
+                    for handler in handlers.values { handler(value) }
+                }
             }
             if Thread.isMainThread { deliver() } else { DispatchQueue.main.async(execute: deliver) }
         }
+    }
+
+    static func stopObservingBrightness(owner: String) {
+        for display in brightnessHandlers.keys {
+            brightnessHandlers[display]?[owner] = nil
+        }
+    }
+
+    // MARK: - Automatic brightness (DisplayServices)
+
+    private typealias HasAmbientLight = @convention(c) (CGDirectDisplayID) -> Bool
+    private typealias GetAmbientLight = @convention(c) (CGDirectDisplayID, UnsafeMutablePointer<Bool>) -> Int32
+    private typealias SetAmbientLight = @convention(c) (CGDirectDisplayID, Bool) -> Int32
+
+    private static let hasAmbientLightFn = symbol(displayServices, "DisplayServicesHasAmbientLightCompensation", as: HasAmbientLight.self)
+    private static let getAmbientLightFn = symbol(displayServices, "DisplayServicesAmbientLightCompensationEnabled", as: GetAmbientLight.self)
+    private static let setAmbientLightFn = symbol(displayServices, "DisplayServicesEnableAmbientLightCompensation", as: SetAmbientLight.self)
+
+    /// "Automatically adjust brightness"; nil when the display has no light sensor.
+    static func autoBrightness(of display: CGDirectDisplayID) -> Bool? {
+        guard let hasAmbientLightFn, hasAmbientLightFn(display), let getAmbientLightFn,
+              setAmbientLightFn != nil else { return nil }
+        var enabled = false
+        guard getAmbientLightFn(display, &enabled) == 0 else { return nil }
+        return enabled
+    }
+
+    static func setAutoBrightness(_ enabled: Bool, of display: CGDirectDisplayID) {
+        _ = setAmbientLightFn?(display, enabled)
     }
 
     // MARK: - Dark Mode (SkyLight)
@@ -207,7 +243,7 @@ enum SystemDisplayControls {
         var presets: [Preset]
     }
 
-    private static func has(_ object: NSObject, _ name: String) -> Bool {
+    static func has(_ object: NSObject, _ name: String) -> Bool {
         object.responds(to: NSSelectorFromString(name))
     }
 
@@ -218,7 +254,8 @@ enum SystemDisplayControls {
         return manager.value(forKey: "displays") as? [NSObject] ?? []
     }
 
-    private static func monitorPanelDisplay(_ id: CGDirectDisplayID) -> NSObject? {
+    /// A fresh `MPDisplay` for this display: its properties are a snapshot taken when it is made.
+    static func monitorPanelDisplay(_ id: CGDirectDisplayID) -> NSObject? {
         monitorPanelDisplays().first { display in
             has(display, "displayID") && (display.value(forKey: "displayID") as? NSNumber)?.uint32Value == id
         }

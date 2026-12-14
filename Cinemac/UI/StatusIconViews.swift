@@ -5,12 +5,42 @@ import SwiftUI
 struct StatusIconLabel: View {
     let status: DisplayStatusModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage(MenuBarIconStyle.storageKey) private var style = MenuBarIconStyle.automatic
+
+    private var symbolName: String {
+        switch style {
+        case .automatic: status.symbolName
+        case .display: StatusIcon.finalFallback
+        }
+    }
 
     var body: some View {
-        Image(systemName: status.symbolName)
+        Image(systemName: symbolName)
             .contentTransition(reduceMotion ? .identity : .symbolEffect(.replace))
-            .animation(reduceMotion ? nil : .default, value: status.symbolName)
+            .animation(reduceMotion ? nil : .default, value: symbolName)
             .accessibilityLabel(status.accessibilityDescription)
+            // The label is on screen for the app's whole life: the one place that can hand
+            // SwiftUI's `openSettings` to the AppKit right-click menu.
+            .modifier(RegistersSettingsOpener())
+    }
+}
+
+/// Settings → General → Menu bar icon.
+enum MenuBarIconStyle: String, CaseIterable, Identifiable {
+    /// The Mac and its displays (Task 002).
+    case automatic
+    /// Always the plain display symbol.
+    case display
+
+    static let storageKey = "menuBarIconStyle"
+
+    var id: Self { self }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .automatic: "Automatic"
+        case .display: "Display"
+        }
     }
 }
 
