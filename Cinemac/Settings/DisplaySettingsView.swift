@@ -60,6 +60,15 @@ struct DisplaySettingsView: View {
 
     private var settingsForm: some View {
         Form {
+            if let nameState = model.nameState {
+                Section {
+                    DisplayNameRow(state: nameState, busy: model.nameBusy,
+                                   save: model.setName, reset: model.resetName)
+                        // A fresh row per display, so an edit in progress doesn't carry over.
+                        .id(nameState.display)
+                }
+            }
+
             if let state = model.modeState {
                 Section {
                     if model.displays.count > 1 {
@@ -395,12 +404,21 @@ private struct DisplayAlerts: ViewModifier {
             } message: {
                 Text(verbatim: model.hiDPIError ?? "")
             }
+            .alert("Couldn't Rename the Display", isPresented: nameErrorShown) {
+                Button("OK") { model.dismissNameError() }
+            } message: {
+                Text(verbatim: model.nameError ?? "")
+            }
             .alert("Keep this display rotation?", isPresented: rotationAlertShown) {
                 Button("Revert", role: .cancel) { model.revertRotation() }
                 Button("Keep") { model.keepRotation() }
             } message: {
                 Text("The previous rotation comes back in \(model.pendingRotation?.secondsLeft ?? 0) s.")
             }
+    }
+
+    private var nameErrorShown: Binding<Bool> {
+        Binding(get: { model.nameError != nil }, set: { if !$0 { model.dismissNameError() } })
     }
 
     private var modeAlertShown: Binding<Bool> {

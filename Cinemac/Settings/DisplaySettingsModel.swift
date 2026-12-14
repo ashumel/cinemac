@@ -89,10 +89,16 @@ final class DisplaySettingsModel {
     var hiDPIBusy = false
     var betterDisplayRunning = false
     var hiDPIError: String?
+    /// The selected display's name: nil when it can't be renamed (built-in, virtual, Sidecar, AirPlay).
+    var nameState: NameState?
+    /// A name is being written (password prompt).
+    var nameBusy = false
+    var nameError: String?
     let modeSetter = DisplayModeSetter()
 
     @ObservationIgnored let eventLog: DisplayEventLog?
     @ObservationIgnored let writer: any PrivilegedFileWriter
+    @ObservationIgnored let names: DisplayNameService
     @ObservationIgnored private var reconfigurationToken: Int?
     @ObservationIgnored private var debouncer: ReconfigurationDebouncer?
 
@@ -103,6 +109,7 @@ final class DisplaySettingsModel {
     init(eventLog: DisplayEventLog? = nil, writer: any PrivilegedFileWriter = AppleScriptPrivilegedWriter()) {
         self.eventLog = eventLog
         self.writer = writer
+        names = DisplayNameService(writer: writer) { [weak eventLog] in eventLog?.note($0) }
         modeSetter.log = { [weak eventLog] in eventLog?.note($0) }
         modeSetter.didChange = { [weak self] in self?.refresh() }
         refresh()
@@ -164,7 +171,7 @@ final class DisplaySettingsModel {
 
     func refresh() {
         let ids = DisplayArrangement.activeDisplays()
-        let items = ids.map(Self.item(for:))
+        let items = ids.map { Self.item(for: $0, names: names) }
             // Left to right as arranged, like System Settings' strip.
             .sorted { $0.bounds.minX != $1.bounds.minX ? $0.bounds.minX < $1.bounds.minX : $0.bounds.minY < $1.bounds.minY }
         if items != displays { displays = items }
@@ -200,14 +207,17 @@ final class DisplaySettingsModel {
         if profile != currentProfile { currentProfile = profile }
         loadProfiles()
         refreshModes()
+        refreshName()
     }
 
-    private static func item(for id: CGDirectDisplayID) -> DisplayItem {
+    private static func item(for id: CGDirectDisplayID, names: DisplayNameService) -> DisplayItem {
         let snapshot = DisplayConfiguration.snapshot(of: id)
         let isBuiltIn = CGDisplayIsBuiltin(id) != 0
         return DisplayItem(
             id: id,
-            name: isBuiltIn ? String(localized: "Built-in") : snapshot?.name ?? String(localized: "Display"),
+            // A custom name shows here at once, even before macOS picks it up on reconnect.
+            name: isBuiltIn ? String(localized: "Built-in")
+                : names.displayName(for: id, fallback: snapshot?.name ?? String(localized: "Display")),
             isBuiltIn: isBuiltIn,
             isMain: CGDisplayIsMain(id) != 0,
             bounds: CGDisplayBounds(id),
